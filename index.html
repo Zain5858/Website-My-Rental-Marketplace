@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Rental Marketplace - Rent anything you need in Pakistan">
+    <title>My Rental Marketplace</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Enhanced Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for additional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/design-refinements.css">
+    <link rel="stylesheet" href="css/hero-categories.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/search-bar.css">
+    <link rel="stylesheet" href="css/ads.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo" aria-label="MyRental Marketplace Home">
+                    <div class="logo-container">
+                        <svg class="logo-icon" width="44" height="44" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="10" fill="url(#logoGradient)"/>
+                            <path d="M20 8L12 12V18C12 24.5 16.5 29.5 20 31C23.5 29.5 28 24.5 28 18V12L20 8Z" fill="white" opacity="0.95"/>
+                            <path d="M16 20L18.5 22.5L24 17" stroke="url(#logoGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FF385C"/>
+                                    <stop offset="100%" stop-color="#FF6B9D"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="logo-pulse"></div>
+                    </div>
+                    <div class="logo-text-container">
+                        <span class="logo-text">MyRental</span>
+                        <span class="logo-tagline">Marketplace</span>
+                    </div>
+                </a>
+
+                <!-- Main Navigation - Desktop -->
+                <nav class="main-navigation desktop-only" aria-label="Main navigation">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link" data-page="home">
+                                <i class="bi bi-house-door"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="index.html#categories-grid" class="nav-link" data-page="categories">
+                                <i class="bi bi-grid-3x3-gap"></i>
+                                <span>Categories</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="create-listing.html" class="nav-link" data-page="host">
+                                <i class="bi bi-plus-circle"></i>
+                                <span>Become a Host</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Right Menu -->
+                <div class="header-menu">
+                    <!-- Language Toggle -->
+                    <button class="language-toggle" onclick="toggleLanguage()" aria-label="Toggle language">
+                        <i class="bi bi-globe2"></i>
+                        <span id="lang-text" class="lang-text">اردو</span>
+                        <i class="bi bi-chevron-down lang-chevron"></i>
+                    </button>
+
+                    <!-- User Menu (when logged in) -->
+                    <div class="user-menu logged-out">
+                        <div class="user-dropdown">
+                            <a href="profile.html" class="user-avatar-link" onclick="toggleUserMenu(); return false;" aria-label="User menu">
+                                <div class="user-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                            </a>
+                            <div class="dropdown-menu" id="user-dropdown-menu">
+                                <div class="dropdown-header">
+                                    <div class="user-info">
+                                        <div class="user-avatar-small">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                        <div>
+                                            <div class="user-name">John Doe</div>
+                                            <div class="user-email">john@example.com</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="dashboard.html" class="dropdown-item" id="dashboard-link">
+                                    <i class="bi bi-speedometer2"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                                <a href="my-listings.html" class="dropdown-item owner-only" data-require="createListing">
+                                    <i class="bi bi-house-door"></i>
+                                    <span>My Listings</span>
+                                </a>
+                                <a href="my-bookings.html" class="dropdown-item renter-only bookings-link" data-require="viewBookingHistory">
+                                    <i class="bi bi-calendar-check"></i>
+                                    <span>My Bookings</span>
+                                </a>
+                                <a href="messages.html" class="dropdown-item">
+                                    <i class="bi bi-chat-dots"></i>
+                                    <span>Messages</span>
+                                    <span class="badge-notification">3</span>
+                                </a>
+                                <a href="emergency-contacts.html" class="dropdown-item">
+                                    <i class="bi bi-shield-exclamation"></i>
+                                    <span>Emergency Contacts</span>
+                                </a>
+                                <a href="profile.html" class="dropdown-item">
+                                    <i class="bi bi-person"></i>
+                                    <span>Profile</span>
+                                </a>
+                                <a href="settings.html" class="dropdown-item">
+                                    <i class="bi bi-gear"></i>
+                                    <span>Settings</span>
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="help.html" class="dropdown-item">
+                                    <i class="bi bi-question-circle"></i>
+                                    <span>Help & Support</span>
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item logout-item" onclick="event.preventDefault(); window.logout && window.logout();">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    <span>Log out</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auth Buttons / User Actions -->
+                    <div class="auth-buttons logged-in">
+                        <a href="profile.html" class="btn-profile">
+                            <i class="bi bi-person-circle"></i>
+                            <span class="btn-text">Profile</span>
+                        </a>
+                        <a href="login.html" class="btn-login">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            <span class="btn-text">Log in</span>
+                        </a>
+                        <a href="register.html" class="btn-signup">
+                            <i class="bi bi-person-plus-fill"></i>
+                            <span class="btn-text">Sign up</span>
+                        </a>
+                        <a href="#" class="btn-logout" onclick="event.preventDefault(); window.logout && window.logout();" style="display: none;">
+                            <i class="bi bi-box-arrow-right"></i>
+                            <span class="btn-text">Log out</span>
+                        </a>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu (Hidden by default) -->
+            <div class="mobile-menu" id="mobile-menu">
+                <div class="mobile-menu-header">
+                    <h3>Menu</h3>
+                    <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <div class="mobile-menu-content">
+                    <a href="index.html" class="mobile-menu-item">
+                        <i class="bi bi-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="index.html#categories-grid" class="mobile-menu-item">
+                        <i class="bi bi-grid"></i>
+                        <span>Categories</span>
+                    </a>
+                    <a href="create-listing.html" class="mobile-menu-item">
+                        <i class="bi bi-plus-circle"></i>
+                        <span>Become a Host</span>
+                    </a>
+                    <div class="mobile-menu-divider"></div>
+                    <a href="profile.html" class="mobile-menu-item">
+                        <i class="bi bi-person"></i>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="my-listings.html" class="mobile-menu-item">
+                        <i class="bi bi-house-door"></i>
+                        <span>My Listings</span>
+                    </a>
+                    <a href="my-bookings.html" class="mobile-menu-item">
+                        <i class="bi bi-calendar-check"></i>
+                        <span>My Bookings</span>
+                    </a>
+                    <a href="emergency-contacts.html" class="mobile-menu-item">
+                        <i class="bi bi-shield-exclamation"></i>
+                        <span>Emergency Contacts</span>
+                    </a>
+                    <div class="mobile-menu-divider"></div>
+                    <a href="login.html" class="mobile-menu-item">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        <span>Log in</span>
+                    </a>
+                    <a href="register.html" class="mobile-menu-item">
+                        <i class="bi bi-person-plus"></i>
+                        <span>Sign up</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global Search Bar -->
+    <div class="global-search-bar-wrapper">
+        <div class="container">
+            <div class="global-search-bar">
+                <div class="search-item search-item-location" onclick="window.location.href='search.html'">
+                    <div class="search-label">Where</div>
+                    <div class="search-value">Search destinations</div>
+                </div>
+                <div class="search-divider"></div>
+                <div class="search-item search-item-checkin" onclick="window.location.href='search.html'">
+                    <div class="search-label">Check in</div>
+                    <div class="search-value">Add dates</div>
+                </div>
+                <div class="search-divider"></div>
+                <div class="search-item search-item-checkout" onclick="window.location.href='search.html'">
+                    <div class="search-label">Check out</div>
+                    <div class="search-value">Add dates</div>
+                </div>
+                <div class="search-divider"></div>
+                <div class="search-item search-item-guests" onclick="window.location.href='search.html'">
+                    <div class="search-label">Guests</div>
+                    <div class="search-value">Add guests</div>
+                </div>
+                <button class="search-button" onclick="window.location.href='search.html'" aria-label="Search">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page Content -->
+        <div id="home-page">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <!-- Advanced Animated Background -->
+                <div class="hero-background">
+                    <div class="hero-gradient"></div>
+                    <div class="hero-shapes">
+                        <div class="shape shape-1"></div>
+                        <div class="shape shape-2"></div>
+                        <div class="shape shape-3"></div>
+                        <div class="shape shape-4"></div>
+                        <div class="shape shape-5"></div>
+                        <div class="shape shape-6"></div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <div class="hero-content">
+                        <!-- Hero Text -->
+                        <div class="hero-text">
+                            <div class="hero-badge">
+                                <i class="bi bi-shield-check-fill"></i>
+                                <span>Trusted Rental Marketplace</span>
+                            </div>
+                            <h1 class="hero-title">
+                                <span class="title-line-1">Rent Anything,</span>
+                                <span class="title-line-2">Anywhere in Pakistan</span>
+                            </h1>
+                            <p class="hero-subtitle">
+                                Discover thousands of verified rental options across <strong>8 categories</strong>. 
+                                From properties to vehicles, equipment to services - find exactly what you need.
+                            </p>
+                            
+                            <!-- Action Buttons -->
+                            <div class="hero-action-buttons">
+                                <a href="profile.html" class="hero-btn hero-btn-profile">
+                                    <i class="bi bi-person-circle"></i>
+                                    <span>My Profile</span>
+                                </a>
+                                <a href="login.html" class="hero-btn hero-btn-login">
+                                    <i class="bi bi-box-arrow-in-right"></i>
+                                    <span>Log In</span>
+                                </a>
+                                <a href="register.html" class="hero-btn hero-btn-signup">
+                                    <i class="bi bi-person-plus-fill"></i>
+                                    <span>Sign Up</span>
+                                </a>
+                                <a href="#" class="hero-btn hero-btn-logout" onclick="event.preventDefault(); window.logout && window.logout();" style="display: none;">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    <span>Log Out</span>
+                                </a>
+                            </div>
+                            
+                            <!-- Trust Indicators -->
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">10K+</div>
+                                    <div class="stat-label">Active Listings</div>
+                                </div>
+                                <div class="stat-divider"></div>
+                                <div class="stat-item">
+                                    <div class="stat-number">50K+</div>
+                                    <div class="stat-label">Happy Users</div>
+                                </div>
+                                <div class="stat-divider"></div>
+                                <div class="stat-item">
+                                    <div class="stat-number">4.8★</div>
+                                    <div class="stat-label">Average Rating</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modern Hero Search Bar -->
+                        <div class="hero-search-card" onclick="event.stopPropagation();">
+                            <div class="hero-search-bar" onclick="event.stopPropagation();">
+                                <div class="hero-search-item hero-search-location">
+                                    <div class="hero-search-label">Where</div>
+                                    <input type="text" 
+                                           id="location-input" 
+                                           placeholder="Search destinations" 
+                                           class="hero-search-input"
+                                           autocomplete="off">
+                                </div>
+                                <div class="hero-search-divider"></div>
+                                <div class="hero-search-item">
+                                    <div class="hero-search-label">Check in</div>
+                                    <input type="date" 
+                                           id="checkin-input" 
+                                           class="hero-search-input"
+                                           min="">
+                                </div>
+                                <div class="hero-search-divider"></div>
+                                <div class="hero-search-item">
+                                    <div class="hero-search-label">Check out</div>
+                                    <input type="date" 
+                                           id="checkout-input" 
+                                           class="hero-search-input"
+                                           min="">
+                                </div>
+                                <div class="hero-search-divider"></div>
+                                <div class="hero-search-item">
+                                    <div class="hero-search-label">Guests</div>
+                                    <input type="number" 
+                                           id="guests-input" 
+                                           placeholder="Add guests" 
+                                           class="hero-search-input"
+                                           value="1" 
+                                           min="1" 
+                                           max="20">
+                                </div>
+                                <button type="button" class="hero-search-button" id="hero-search-btn">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </div>
+
+                            <!-- Modern Categories Grid -->
+                            <div class="hero-categories-section">
+                                <div class="hero-categories-header">
+                                    <span class="hero-categories-label">
+                                        <i class="bi bi-grid-3x3-gap"></i>
+                                        Explore Categories
+                                    </span>
+                                </div>
+                                <div class="hero-categories-grid" id="hero-categories-grid">
+                                    <!-- Categories will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Scroll Indicator -->
+                    <div class="hero-scroll-indicator" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">
+                        <div class="scroll-mouse">
+                            <div class="scroll-wheel"></div>
+                        </div>
+                        <span class="scroll-text">Scroll to explore</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="categories-section py-5 scroll-animate fade-in-up">
+                <div class="container">
+                    <div class="section-header text-center mb-5 scroll-animate fade-in-up stagger-1">
+                        <h2 class="section-title">Explore by Category</h2>
+                        <p class="section-subtitle">Find exactly what you need</p>
+                    </div>
+                    <div class="row g-4" id="categories-grid">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Listings Section -->
+            <section class="featured-section py-5 bg-light scroll-animate fade-in-up">
+                <div class="container">
+                    <div class="section-header d-flex justify-content-between align-items-center mb-4 scroll-animate fade-in-up stagger-1">
+                        <h2 class="section-title mb-0">Featured Listings</h2>
+                        <a href="search.html" class="see-all-link">See all <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="row g-4" id="featured-listings">
+                        <!-- Listings will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section class="how-it-works-section">
+                <div class="container">
+                    <div class="section-header text-center mb-5">
+                        <h2 class="section-title">How it Works</h2>
+                        <p class="section-subtitle">Get started in three simple steps</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="step-card" data-step="1">
+                                <div class="step-number">01</div>
+                                <div class="step-icon-wrapper">
+                                    <div class="step-icon-bg"></div>
+                                    <i class="bi bi-search-heart step-icon"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h3 class="step-title">Search</h3>
+                                    <p class="step-description">Browse through thousands of verified listings across 8 categories. Filter by location, price, and availability.</p>
+                                </div>
+                                <div class="step-arrow">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="step-card scroll-animate fade-in-up stagger-2" data-step="2">
+                                <div class="step-number">02</div>
+                                <div class="step-icon-wrapper">
+                                    <div class="step-icon-bg"></div>
+                                    <i class="bi bi-calendar-check step-icon"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h3 class="step-title">Book</h3>
+                                    <p class="step-description">Choose your dates and complete secure payment through JazzCash, Easypaisa, or card. Get instant confirmation.</p>
+                                </div>
+                                <div class="step-arrow">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="step-card scroll-animate fade-in-up stagger-3" data-step="3">
+                                <div class="step-number">03</div>
+                                <div class="step-icon-wrapper">
+                                    <div class="step-icon-bg"></div>
+                                    <i class="bi bi-heart-fill step-icon"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h3 class="step-title">Enjoy</h3>
+                                    <p class="step-description">Rent and enjoy your item or service. Leave a review to help others make better decisions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose MyRental Section -->
+            <section class="why-choose-section py-5">
+                <div class="container">
+                    <div class="section-header text-center mb-5">
+                        <h2 class="section-title">Why Choose MyRental?</h2>
+                        <p class="section-subtitle">The most trusted rental marketplace in Pakistan</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-shield-check-fill"></i>
+                                </div>
+                                <h4>Verified Listings</h4>
+                                <p>All listings go through verification. Paid accounts get full ID, biometric, and face verification for maximum trust.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-grid-3x3-gap-fill"></i>
+                                </div>
+                                <h4>8 Major Categories</h4>
+                                <p>From property and vehicles to equipment and services - find everything you need in one place.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-lightning-charge-fill"></i>
+                                </div>
+                                <h4>Instant Booking</h4>
+                                <p>Many listings offer instant booking - reserve and pay immediately without waiting for approval.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-currency-exchange"></i>
+                                </div>
+                                <h4>Flexible Pricing</h4>
+                                <p>Choose from hourly, daily, weekly, or monthly rental periods. Transparent pricing with no hidden fees.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-chat-dots-fill"></i>
+                                </div>
+                                <h4>Direct Messaging</h4>
+                                <p>Communicate directly with owners through our built-in messaging system for quick responses.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <h4>Category-Specific Ratings</h4>
+                                <p>Get detailed ratings and reviews specific to each category, helping you make informed decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Account Types Section -->
+            <section class="account-types-section py-5 bg-light">
+                <div class="container">
+                    <div class="section-header text-center mb-5">
+                        <h2 class="section-title">Choose Your Account Type</h2>
+                        <p class="section-subtitle">Free or Paid - We have options for everyone</p>
+                    </div>
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-5 col-md-6">
+                            <div class="account-type-card free-account">
+                                <div class="account-type-header">
+                                    <div class="account-type-icon">
+                                        <i class="bi bi-person-circle"></i>
+                                    </div>
+                                    <h3>Free Account</h3>
+                                    <p class="account-type-subtitle">Perfect for getting started</p>
+                                </div>
+                                <div class="account-type-features">
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Basic profile creation</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>List items for 48 hours</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Browse and book listings</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Basic email verification</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-x-circle"></i>
+                                        <span class="feature-disabled">Ads displayed (every 2 minutes)</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-x-circle"></i>
+                                        <span class="feature-disabled">No verification badge</span>
+                                    </div>
+                                </div>
+                                <a href="register.html" class="account-type-button free-button">
+                                    <span>Sign Up Free</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 col-md-6">
+                            <div class="account-type-card paid-account">
+                                <div class="account-type-badge">
+                                    <i class="bi bi-star-fill"></i>
+                                    <span>Premium</span>
+                                </div>
+                                <div class="account-type-header">
+                                    <div class="account-type-icon">
+                                        <i class="bi bi-shield-check"></i>
+                                    </div>
+                                    <h3>Paid Account</h3>
+                                    <p class="account-type-subtitle">Unlock full potential</p>
+                                </div>
+                                <div class="account-type-features">
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Full verification (ID, Biometric, Face)</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>List items for 1 month</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Verified badge on profile</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>No ads - ad-free experience</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Priority support</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Enhanced listing visibility</span>
+                                    </div>
+                                </div>
+                                <a href="register.html?type=paid" class="account-type-button paid-button">
+                                    <span>Upgrade to Premium</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust & Safety Section -->
+            <section class="trust-safety-section py-5">
+                <div class="container">
+                    <div class="section-header text-center mb-5">
+                        <h2 class="section-title">Trust & Safety</h2>
+                        <p class="section-subtitle">Your security is our priority</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="trust-card">
+                                <div class="trust-icon">
+                                    <i class="bi bi-shield-check-fill"></i>
+                                </div>
+                                <h4>Multi-Layer Verification</h4>
+                                <p>Paid accounts get ID, Email, Mobile, Fingerprint & Face verification for maximum security and trust.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="trust-card">
+                                <div class="trust-icon">
+                                    <i class="bi bi-lock-fill"></i>
+                                </div>
+                                <h4>Secure Payments</h4>
+                                <p>JazzCash, Easypaisa, and Card payments with full encryption and secure transaction processing.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="trust-card">
+                                <div class="trust-icon">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <h4>Rating System</h4>
+                                <p>Category-specific ratings and reviews for every transaction, helping build trust in our community.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="trust-card">
+                                <div class="trust-icon">
+                                    <i class="bi bi-headset"></i>
+                                </div>
+                                <h4>24/7 Support</h4>
+                                <p>Round-the-clock support center for dispute resolution and assistance with any issues.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-5">
+                        <div class="col-lg-12">
+                            <div class="verification-process-card">
+                                <div class="verification-process-header">
+                                    <h3><i class="bi bi-shield-lock-fill"></i> Complete Verification Process</h3>
+                                    <p>For paid accounts, we verify your identity through multiple layers</p>
+                                </div>
+                                <div class="verification-steps">
+                                    <div class="verification-step">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h5>Email & Phone Verification</h5>
+                                            <p>Verify your email address and mobile number</p>
+                                        </div>
+                                    </div>
+                                    <div class="verification-step">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h5>ID Verification</h5>
+                                            <p>Upload and verify your government-issued ID</p>
+                                        </div>
+                                    </div>
+                                    <div class="verification-step">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h5>Biometric Verification</h5>
+                                            <p>Fingerprint scanning for added security</p>
+                                        </div>
+                                    </div>
+                                    <div class="verification-step">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <h5>Face Verification</h5>
+                                            <p>Facial recognition to complete verification</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="verification-cta">
+                                    <a href="verification.html" class="btn-verification">
+                                        <i class="bi bi-shield-check"></i>
+                                        <span>Start Verification</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Methods Section -->
+            <section class="payment-methods-section py-5 bg-light">
+                <div class="container">
+                    <div class="section-header text-center mb-4">
+                        <h2 class="section-title">Accepted Payment Methods</h2>
+                        <p class="section-subtitle">Secure and convenient payment options</p>
+                    </div>
+                    <div class="payment-methods-grid">
+                        <div class="payment-method-card">
+                            <div class="payment-icon">
+                                <i class="bi bi-phone-fill"></i>
+                            </div>
+                            <h5>JazzCash</h5>
+                        </div>
+                        <div class="payment-method-card">
+                            <div class="payment-icon">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                            <h5>Easypaisa</h5>
+                        </div>
+                        <div class="payment-method-card">
+                            <div class="payment-icon">
+                                <i class="bi bi-credit-card-fill"></i>
+                            </div>
+                            <h5>Credit/Debit Cards</h5>
+                        </div>
+                        <div class="payment-method-card">
+                            <div class="payment-icon">
+                                <i class="bi bi-bank"></i>
+                            </div>
+                            <h5>Bank Transfer</h5>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials-section py-5">
+                <div class="container">
+                    <div class="section-header text-center mb-5">
+                        <h2 class="section-title">What Our Users Say</h2>
+                        <p class="section-subtitle">Real experiences from our community</p>
+                    </div>
+                    <div class="row g-4" id="testimonials-grid">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="testimonial-text">"MyRental made finding a wedding venue so easy! The platform is user-friendly and the verification process gave me confidence in my booking."</p>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-avatar">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+                                    <div class="testimonial-info">
+                                        <h5 class="testimonial-name">Sarah Ahmed</h5>
+                                        <p class="testimonial-location">Lahore, Punjab</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="testimonial-text">"As a host, I've been able to monetize my equipment effectively. The payment system is secure and I get paid on time. Highly recommended!"</p>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-avatar">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+                                    <div class="testimonial-info">
+                                        <h5 class="testimonial-name">Ahmed Hassan</h5>
+                                        <p class="testimonial-location">Karachi, Sindh</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="testimonial-text">"Rented a car for a weekend trip through MyRental. The process was smooth, the owner was verified, and the car was exactly as described. Will use again!"</p>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-avatar">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+                                    <div class="testimonial-info">
+                                        <h5 class="testimonial-name">Fatima Khan</h5>
+                                        <p class="testimonial-location">Islamabad</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action Section -->
+            <section class="cta-section py-5">
+                <div class="container">
+                    <div class="cta-content">
+                        <div class="cta-background">
+                            <div class="cta-gradient"></div>
+                            <div class="cta-shapes">
+                                <div class="cta-shape cta-shape-1"></div>
+                                <div class="cta-shape cta-shape-2"></div>
+                                <div class="cta-shape cta-shape-3"></div>
+                            </div>
+                        </div>
+                        <div class="cta-text-content">
+                            <h2 class="cta-title">Ready to Get Started?</h2>
+                            <p class="cta-subtitle">Join thousands of users who are already renting and earning on MyRental Marketplace</p>
+                            <div class="cta-buttons">
+                                <a href="register.html" class="cta-button cta-button-primary">
+                                    <i class="bi bi-person-plus-fill"></i>
+                                    <span>Sign Up Free</span>
+                                </a>
+                                <a href="create-listing.html" class="cta-button cta-button-secondary">
+                                    <i class="bi bi-plus-circle-fill"></i>
+                                    <span>Become a Host</span>
+                                </a>
+                            </div>
+                            <div class="cta-stats">
+                                <div class="cta-stat-item">
+                                    <div class="cta-stat-number">50K+</div>
+                                    <div class="cta-stat-label">Active Users</div>
+                                </div>
+                                <div class="cta-stat-divider"></div>
+                                <div class="cta-stat-item">
+                                    <div class="cta-stat-number">10K+</div>
+                                    <div class="cta-stat-label">Listings</div>
+                                </div>
+                                <div class="cta-stat-divider"></div>
+                                <div class="cta-stat-item">
+                                    <div class="cta-stat-number">4.8★</div>
+                                    <div class="cta-stat-label">Rating</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Footer Top Section -->
+        <div class="footer-top">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Brand Column -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-brand">
+                            <div class="footer-logo">
+                                <svg class="footer-logo-icon" width="50" height="50" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="40" height="40" rx="10" fill="url(#footerLogoGradient)"/>
+                                    <path d="M20 8L12 12V18C12 24.5 16.5 29.5 20 31C23.5 29.5 28 24.5 28 18V12L20 8Z" fill="white" opacity="0.95"/>
+                                    <path d="M16 20L18.5 22.5L24 17" stroke="url(#footerLogoGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <defs>
+                                        <linearGradient id="footerLogoGradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FF385C"/>
+                                            <stop offset="100%" stop-color="#FF6B9D"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h3 class="footer-brand-name">MyRental</h3>
+                            <p class="footer-brand-tagline">Marketplace</p>
+                            <p class="footer-description">Your trusted rental marketplace in Pakistan. Rent anything, anywhere. Discover thousands of rental options across 8 categories with trusted, verified listings.</p>
+                            
+                            <!-- Newsletter Subscription -->
+                            <div class="footer-newsletter">
+                                <h6 class="newsletter-title">
+                                    <i class="bi bi-envelope-heart"></i>
+                                    Subscribe to our newsletter
+                                </h6>
+                                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                                    <div class="newsletter-input-group">
+                                        <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+                                        <button type="submit" class="newsletter-button">
+                                            <i class="bi bi-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-column">
+                            <h5 class="footer-column-title">
+                                <i class="bi bi-info-circle"></i>
+                                About
+                            </h5>
+                            <ul class="footer-links">
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> How it works</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Newsroom</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Investors</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Careers</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Blog</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Community -->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-column">
+                            <h5 class="footer-column-title">
+                                <i class="bi bi-people"></i>
+                                Community
+                            </h5>
+                            <ul class="footer-links">
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Diversity & Belonging</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Accessibility</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Support</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Disaster Relief</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Events</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Hosting -->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-column">
+                            <h5 class="footer-column-title">
+                                <i class="bi bi-house-heart"></i>
+                                Hosting
+                            </h5>
+                            <ul class="footer-links">
+                                <li><a href="create-listing.html"><i class="bi bi-chevron-right"></i> Host your home</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Online Experience</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Resources</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Community Forum</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Hosting Tips</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Support & Contact -->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-column">
+                            <h5 class="footer-column-title">
+                                <i class="bi bi-headset"></i>
+                                Support
+                            </h5>
+                            <ul class="footer-links">
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Help Center</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Safety</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Cancellation</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Neighborhood</a></li>
+                                <li><a href="#"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+                            </ul>
+                            
+                            <!-- Contact Info -->
+                            <div class="footer-contact">
+                                <div class="contact-item">
+                                    <i class="bi bi-telephone"></i>
+                                    <span>+92 300 1234567</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-envelope"></i>
+                                    <span>support@myrental.pk</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom Section -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <!-- Copyright -->
+                    <div class="footer-copyright">
+                        <p>&copy; 2025 <strong>MyRental Marketplace</strong>. All rights reserved.</p>
+                        <p class="copyright-subtext">Made with <i class="bi bi-heart-fill"></i> in Pakistan</p>
+                    </div>
+
+                    <!-- Legal Links -->
+                    <div class="footer-legal">
+                        <a href="#" class="legal-link">
+                            <i class="bi bi-shield-check"></i>
+                            Privacy Policy
+                        </a>
+                        <a href="#" class="legal-link">
+                            <i class="bi bi-file-text"></i>
+                            Terms & Conditions
+                        </a>
+                        <a href="#" class="legal-link">
+                            <i class="bi bi-map"></i>
+                            Sitemap
+                        </a>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="footer-social">
+                        <span class="social-label">Follow us:</span>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon facebook" aria-label="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="#" class="social-icon twitter" aria-label="Twitter">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                            <a href="#" class="social-icon instagram" aria-label="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon linkedin" aria-label="LinkedIn">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="#" class="social-icon youtube" aria-label="YouTube">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                            <a href="#" class="social-icon whatsapp" aria-label="WhatsApp">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="footer-payments">
+                    <span class="payments-label">We accept:</span>
+                    <div class="payment-icons">
+                        <div class="payment-icon" title="JazzCash">
+                            <i class="bi bi-credit-card"></i>
+                        </div>
+                        <div class="payment-icon" title="Easypaisa">
+                            <i class="bi bi-credit-card-2-front"></i>
+                        </div>
+                        <div class="payment-icon" title="Visa">
+                            <i class="bi bi-credit-card-2-back"></i>
+                        </div>
+                        <div class="payment-icon" title="Mastercard">
+                            <i class="bi bi-bank"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Wave Decoration -->
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="url(#waveGradient)"/>
+                <defs>
+                    <linearGradient id="waveGradient" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FF385C" stop-opacity="0.1"/>
+                        <stop offset="50%" stop-color="#FF6B9D" stop-opacity="0.05"/>
+                        <stop offset="100%" stop-color="#FF385C" stop-opacity="0.1"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Auth & RBAC must load before header/main -->
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <!-- Custom JS -->
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/hero-search.js"></script>
+    <!-- Ad System Scripts -->
+    <script src="js/accountService.js"></script>
+    <script src="js/adComponent.js"></script>
+    <script src="js/verificationBadge.js"></script>
+    <script src="js/reviewFilter.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
+
